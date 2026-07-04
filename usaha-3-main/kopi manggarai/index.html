@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopi & Matcha - Stitch Brew Shop</title>
+  <meta name="description" content="Stitch Brew - Nikmati perpaduan cita rasa premium Kopi & Matcha organik. Pesan online dengan kustomisasi lengkap dan pembayaran WhatsApp instan.">
+  
+  <!-- FontAwesome Icons for clean symbols -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stitch Brew Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Wrapper for Desktop/Mobile Centering -->
+  <div class="app-container">
+
+    <!-- Global Toast Notifications -->
+    <div id="toast-container" class="toast-container">
+      <div class="toast">
+        <i class="fas fa-info-circle toast-icon"></i>
+        <span id="toast-message" class="toast-message">Item berhasil ditambahkan!</span>
+      </div>
+    </div>
+
+    <!-- Header Section (Sticky) -->
+    <header class="app-header">
+      <div class="header-top">
+        <a href="#" class="header-logo font-serif">Stitch Brew</a>
+        <div class="header-actions">
+          <button class="icon-btn" id="header-cart-btn" aria-label="Keranjang Belanja">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="badge-count" id="cart-badge" style="display: none;">0</span>
+          </button>
+          <button class="avatar-btn" id="header-avatar-btn" aria-label="Profil Akun">
+            <img src="image/avatar.png" alt="Avatar User" id="avatar-img">
+          </button>
+        </div>
+      </div>
+      
+      <!-- Search Input Container -->
+      <div class="search-bar-container">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="search-kopi" class="search-input" placeholder="Cari..." aria-label="Cari Kopi atau Matcha">
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main class="main-content">
+      
+      <!-- Home View Container -->
+      <div id="home-view" class="view-section">
+        <!-- Welcome Personalization Banner -->
+        <div class="welcome-user-banner" id="welcome-user-banner" style="display: none;">
+          Selamat datang, <span class="welcome-user-name">Sukma</span>!
+        </div>
+
+        <!-- Hero Promotion Banner -->
+        <section class="hero-banner" role="banner">
+          <span class="hero-badge">Promo Spesial</span>
+          <h2 class="hero-title font-serif">Ketenangan Premium</h2>
+          <p class="hero-desc">Selesaikan pesanan Anda untuk menikmati keajaiban rasa perpaduan Kopi & Matcha pilihan.</p>
+        </section>
+
+        <!-- Category Filter Chips -->
+        <section class="categories-chips" aria-label="Filter Kategori Menu">
+          <button class="category-chip active" data-category="Semua">Semua</button>
+          <button class="category-chip" data-category="Kopi">Kopi</button>
+          <button class="category-chip" data-category="Matcha">Matcha</button>
+        </section>
+
+        <!-- Section Title -->
+        <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--color-text-dark);">Pilihan Menu Terlaris</h2>
+        </div>
+
+        <!-- Product Card Grid -->
+        <section class="product-grid" id="product-grid" aria-label="Katalog Kopi dan Matcha">
+          <!-- Rendered dynamically by app.js -->
+        </section>
+
+        <!-- Store Info & Contact Section (Stitch Brew Design) -->
+        <section style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-level-1); margin-top: 24px; margin-bottom: 12px;" aria-label="Informasi Toko">
+          <h3 class="font-serif" style="font-size: 1.1rem; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;">Tentang Toko Kami</h3>
+          <p style="font-size: 0.8rem; color: var(--color-text-variant); line-height: 1.6; margin-bottom: 16px;">
+            Aplikasi ini dirancang sebagai katalog digital interaktif dan pemesanan mandiri untuk memberikan pengalaman pemesanan kopi & matcha premium yang tenang, personal, dan praktis dari mana saja, menghubungkan pelanggan langsung dengan barista kami melalui pesan instan WhatsApp.
+          </p>
+          
+          <div style="border-top: 1px solid var(--color-border); padding-top: 16px; font-size: 0.8rem; color: var(--color-text-variant); display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; align-items: flex-start; gap: 10px;">
+              <i class="fas fa-map-marker-alt" style="color: var(--color-primary); margin-top: 3px; width: 14px; text-align: center;"></i>
+              <div>
+                <strong style="color: var(--color-text-dark);">Alamat:</strong><br>
+                Jl. Raya Manggarai No. 12, Ruteng, Flores, Nusa Tenggara Timur
+              </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <i class="fab fa-instagram" style="color: var(--color-primary); width: 14px; text-align: center;"></i>
+              <div>
+                <strong style="color: var(--color-text-dark);">Instagram Owner:</strong>
+                <a href="https://instagram.com/meyzee_17" target="_blank" style="color: var(--color-secondary); font-weight: 700; text-decoration: none; margin-left: 4px;">@meyzee_17</a>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <i class="fab fa-whatsapp" style="color: var(--color-primary); width: 14px; text-align: center;"></i>
+              <div>
+                <strong style="color: var(--color-text-dark);">WhatsApp:</strong>
+                <a href="https://wa.me/6281246547850" target="_blank" style="color: var(--color-secondary); font-weight: 700; text-decoration: none; margin-left: 4px;">+62 812-4654-7850</a>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 10px;">
+              <i class="far fa-clock" style="color: var(--color-primary); margin-top: 3px; width: 14px; text-align: center;"></i>
+              <div>
+                <strong style="color: var(--color-text-dark);">Jam Operasional:</strong><br>
+                Setiap Hari, 08:00 - 22:00 WITA
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Orders View Container -->
+      <div id="orders-view" class="view-section" style="display: none; padding: 12px 0 24px 0;">
+        <h2 class="font-serif" style="font-size: 1.3rem; font-weight: 800; color: var(--color-primary); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+          <i class="fas fa-receipt"></i> Pelacakan Pesanan
+        </h2>
+        <div id="active-order-tracker">
+          <!-- Dynamically rendered by app.js -->
+        </div>
+      </div>
+
+      <!-- Profile View Container -->
+      <div id="profile-view" class="view-section" style="display: none; padding: 12px 0 24px 0;">
+        <!-- Membership Card -->
+        <div class="membership-card">
+          <div class="membership-card-glow"></div>
+          <div class="membership-header">
+            <div class="membership-brand font-serif">Mey Coffee Gold</div>
+            <span class="membership-badge">VIP Member</span>
+          </div>
+          <div class="membership-details">
+            <span class="membership-number" id="profile-card-number">MEMBER-XXXX-XXXX</span>
+            <div class="membership-points-container">
+              <span class="membership-points-label">POIN SAYA</span>
+              <span class="membership-points-val" id="profile-points-val">0 pts</span>
+            </div>
+          </div>
+          <div class="membership-footer">
+            <span id="profile-card-name">Nama Member</span>
+            <span style="font-size: 0.7rem; opacity: 0.9;">Pecinta Kopi Manggarai Setia</span>
+          </div>
+        </div>
+
+        <!-- User Information Form Card -->
+        <div class="profile-info-card" style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-level-1); margin-top: 20px;">
+          <h3 class="font-serif" style="font-size: 1.1rem; color: var(--color-primary); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-id-card"></i> Data Akun Anda
+          </h3>
+          <form id="profile-edit-form">
+            <div class="form-group" style="margin-bottom: 16px;">
+              <label class="form-label" for="profile-name">Nama Lengkap</label>
+              <input type="text" id="profile-name" class="form-input" required placeholder="Masukkan nama lengkap">
+            </div>
+            <div class="form-group" style="margin-bottom: 16px;">
+              <label class="form-label" for="profile-email">Email</label>
+              <input type="email" id="profile-email" class="form-input" required placeholder="contoh@email.com">
+            </div>
+            <div class="form-group" style="margin-bottom: 16px;">
+              <label class="form-label" for="profile-phone">Nomor WhatsApp</label>
+              <input type="tel" id="profile-phone" class="form-input" required placeholder="0812xxxxxxxx">
+            </div>
+            <div class="form-group" style="margin-bottom: 16px;">
+              <label class="form-label" for="profile-address">Alamat Pengiriman (Lokasi Tujuan)</label>
+              <textarea id="profile-address" class="form-input" style="resize: vertical; min-height: 80px;" placeholder="Masukkan alamat lengkap tujuan pengiriman Anda" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%;">
+              <i class="fas fa-save" style="margin-right: 6px;"></i> Simpan Perubahan
+            </button>
+          </form>
+        </div>
+
+        <!-- Order History List -->
+        <div class="history-card" style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-level-1); margin-top: 20px;">
+          <h3 class="font-serif" style="font-size: 1.1rem; color: var(--color-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-history"></i> Riwayat Belanja
+          </h3>
+          <div id="order-history-list">
+            <!-- Dynamically generated by app.js -->
+          </div>
+        </div>
+
+        <!-- Logout Action Button -->
+        <button class="btn-secondary" id="profile-logout-btn" style="margin-top: 24px; border-color: var(--color-error); color: var(--color-error); width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <i class="fas fa-sign-out-alt"></i> Keluar dari Akun
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Bottom Sticky Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" id="nav-home" aria-label="Beranda">
+        <i class="fas fa-mug-hot"></i>
+        <span>Beranda</span>
+      </button>
+      <button class="nav-item" id="nav-orders" aria-label="Pesanan">
+        <i class="fas fa-receipt"></i>
+        <span>Pesanan</span>
+      </button>
+      <button class="nav-item" id="nav-cart" aria-label="Keranjang">
+        <i class="fas fa-shopping-basket"></i>
+        <span>Keranjang</span>
+      </button>
+      <button class="nav-item" id="nav-profile" aria-label="Profil">
+        <i class="fas fa-user-circle"></i>
+        <span>Profil</span>
+      </button>
+    </nav>
+
+    <!-- DRAWER: Shopping Cart Sidebar (Slide-in Right) -->
+    <div class="drawer" id="cart-drawer" aria-labelledby="cart-title">
+      <div class="drawer-header">
+        <div>
+          <h3 class="drawer-title" id="cart-title">Keranjang Belanja</h3>
+          <p class="drawer-subtitle" id="cart-items-count">Kamu memiliki 0 item di keranjang.</p>
+        </div>
+        <button class="drawer-close" onclick="toggleDrawer('cart-drawer', false)" aria-label="Tutup">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="drawer-content" id="cart-drawer-content">
+        <!-- Cart cards generated in app.js -->
+      </div>
+      
+      <!-- Cart Footer Summary -->
+      <div class="payment-summary" id="cart-drawer-summary" style="display: none;">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">Rp 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Pajak & Layanan (10%)</span>
+          <span id="cart-tax">Rp 0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span class="price" id="cart-total">Rp 0</span>
+        </div>
+        <button class="btn-primary" id="cart-checkout-btn">
+          Lanjut ke Pembayaran <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- DRAWER: Checkout Form Sidebar (Slide-in Right) -->
+    <div class="drawer" id="checkout-drawer" aria-labelledby="checkout-title">
+      <div class="drawer-header">
+        <div>
+          <h3 class="drawer-title" id="checkout-title">Penyelesaian Pesanan</h3>
+          <p class="drawer-subtitle">Silakan lengkapi detail pengiriman & pembayaran.</p>
+        </div>
+        <button class="drawer-close" onclick="toggleDrawer('checkout-drawer', false)" aria-label="Tutup">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="drawer-content">
+        <form id="checkout-form">
+          <!-- Dine-in / Takeaway Toggle -->
+          <span class="form-label">Metode Penyajian</span>
+          <div class="segmented-control">
+            <button type="button" class="segmented-btn active" data-value="Dine-in">Dine In (Makan di Sini)</button>
+            <button type="button" class="segmented-btn" data-value="Takeaway">Takeaway (Bawa Pulang)</button>
+          </div>
+
+          <!-- Customer Data Fields -->
+          <div class="form-group">
+            <label class="form-label" for="checkout-name">Nama Penerima</label>
+            <input type="text" id="checkout-name" class="form-input" placeholder="Masukkan nama Anda" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="checkout-phone">Nomor WhatsApp</label>
+            <input type="tel" id="checkout-phone" class="form-input" placeholder="Contoh: 08123456789" required>
+          </div>
+
+          <!-- Payment Methods Selector -->
+          <span class="form-label">Metode Pembayaran</span>
+          <div class="payment-grid">
+            <div class="payment-card selected" data-value="E-Wallet">
+              <i class="fas fa-qrcode"></i>
+              <div>
+                <div class="payment-card-title">E-Wallet</div>
+                <div class="payment-card-desc">QRIS, GoPay, OVO</div>
+              </div>
+            </div>
+            <div class="payment-card" data-value="Bank Transfer">
+              <i class="fas fa-university"></i>
+              <div>
+                <div class="payment-card-title">Bank Transfer</div>
+                <div class="payment-card-desc">BCA, Mandiri</div>
+              </div>
+            </div>
+            <div class="payment-card" data-value="Cash / COD" style="grid-column: span 2;">
+              <i class="fas fa-money-bill-wave"></i>
+              <div>
+                <div class="payment-card-title">Bayar di Kasir</div>
+                <div class="payment-card-desc">Tunai / COD / Cash</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 30px;">
+            <button type="submit" class="btn-primary" style="background-color: var(--color-primary);">
+              Selesaikan Pesanan <i class="fas fa-check-circle"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: Product Customization (Slide-up Sheet) -->
+    <div class="modal-overlay" id="product-customization-modal">
+      <div class="product-modal">
+        <div class="modal-header-handle" onclick="closeCustomizationModal()"></div>
+        <div class="modal-scroll-body">
+          <div class="modal-top-bar">
+            <h3 style="font-size: 1.1rem; font-weight: 700;">Kustomisasi Minuman</h3>
+            <button class="modal-close-btn" onclick="closeCustomizationModal()" aria-label="Tutup">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          
+          <div class="modal-img-container">
+            <img src="" alt="" class="modal-img" id="modal-img">
+          </div>
+
+          <div class="modal-details">
+            <h2 class="modal-title font-serif" id="modal-title">Nama Minuman</h2>
+            <p class="modal-desc" id="modal-desc">Deskripsi rasa minuman.</p>
+          </div>
+
+          <!-- UKURAN Option -->
+          <div class="option-section">
+            <div class="option-title-row">
+              <span class="option-title">UKURAN</span>
+              <span class="option-required-badge">WAJIB</span>
+            </div>
+            <div class="option-selector-grid cols-2">
+              <div class="custom-option-pill size-pill selected" data-value="Regular">
+                <span>Regular</span>
+                <span class="option-extra-price">+Rp 0</span>
+              </div>
+              <div class="custom-option-pill size-pill" data-value="Large">
+                <span>Large</span>
+                <span class="option-extra-price">+Rp 5.000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEVEL GULA Option -->
+          <div class="option-section">
+            <div class="option-title-row">
+              <span class="option-title">LEVEL GULA</span>
+              <span class="option-required-badge">PILIHAN</span>
+            </div>
+            <div class="option-selector-grid">
+              <div class="custom-option-pill sugar-pill" data-value="Less Sugar">Less Sugar</div>
+              <div class="custom-option-pill sugar-pill selected" data-value="Normal Sugar">Normal</div>
+              <div class="custom-option-pill sugar-pill" data-value="Extra Sugar">Extra Gula</div>
+            </div>
+          </div>
+
+          <!-- LEVEL ES Option -->
+          <div class="option-section">
+            <div class="option-title-row">
+              <span class="option-title">LEVEL ES</span>
+              <span class="option-required-badge">PILIHAN</span>
+            </div>
+            <div class="option-selector-grid">
+              <div class="custom-option-pill ice-pill" data-value="No Ice">No Ice</div>
+              <div class="custom-option-pill ice-pill" data-value="Less Ice">Less Ice</div>
+              <div class="custom-option-pill ice-pill selected" data-value="Normal Ice">Normal Ice</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Footer modal actions -->
+        <div class="modal-footer">
+          <div class="modal-qty-container">
+            <div class="qty-control">
+              <button class="qty-btn" id="modal-qty-dec">&minus;</button>
+              <span class="qty-number" id="modal-qty-val">1</span>
+              <button class="qty-btn" id="modal-qty-inc">&plus;</button>
+            </div>
+          </div>
+          <button class="btn-primary" id="modal-add-to-cart-btn" style="flex: 1;">
+            <i class="fas fa-shopping-basket"></i> Tambah &bull; <span id="modal-total-price-val">Rp 0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Simulated Login Card (Centered overlay) -->
+    <div class="login-modal-overlay" id="login-modal">
+      <div class="login-card">
+        <div class="login-header">
+          <h3 class="login-title font-serif">Masuk Akun</h3>
+          <button class="modal-close-btn" onclick="handleCloseLogin()" aria-label="Tutup">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <p class="login-subtitle">Masuk untuk menyimpan alamat dan melacak pesanan kopi Anda.</p>
+        
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email / Username</label>
+            <input type="email" id="login-email" class="form-input" placeholder="contoh@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-pass">Password</label>
+            <input type="password" id="login-pass" class="form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top: 20px;">Masuk Sekarang</button>
+        </form>
+
+        <div style="display: flex; align-items: center; margin: 20px 0;">
+          <div style="flex: 1; height: 1px; background-color: var(--color-border);"></div>
+          <span style="font-size: 0.75rem; color: var(--color-text-muted); padding: 0 10px;">ATAU</span>
+          <div style="flex: 1; height: 1px; background-color: var(--color-border);"></div>
+        </div>
+
+        <button class="social-login-btn">
+          <i class="fab fa-google" style="color: #ea4335;"></i> Masuk dengan Google
+        </button>
+
+        <p style="text-align: center; margin-top: 16px; font-size: 0.8rem; color: var(--color-text-variant);">Belum punya akun? <a href="#" id="go-to-register" style="color: var(--color-primary); font-weight: 700; text-decoration: none;">Daftar di sini</a></p>
+      </div>
+    </div>
+
+    <!-- MODAL: Simulated Register Card (Centered overlay) -->
+    <div class="login-modal-overlay" id="register-modal">
+      <div class="login-card" style="max-height: 90%; overflow-y: auto;">
+        <div class="login-header">
+          <h3 class="login-title font-serif">Buat Akun Baru</h3>
+          <button class="modal-close-btn" onclick="handleCloseRegister()" aria-label="Tutup">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <p class="login-subtitle">Daftar untuk mulai memesan kopi dan matcha favoritmu.</p>
+        
+        <form id="register-form">
+          <div class="form-group">
+            <label class="form-label" for="register-fullname">Nama Lengkap</label>
+            <input type="text" id="register-fullname" class="form-input" placeholder="Masukkan nama lengkap Anda" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="register-email">Email</label>
+            <input type="email" id="register-email" class="form-input" placeholder="contoh@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="register-phone">Nomor WhatsApp</label>
+            <input type="tel" id="register-phone" class="form-input" placeholder="08123456789" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="register-pass">Password</label>
+            <input type="password" id="register-pass" class="form-input" placeholder="••••••••" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="register-confirm-pass">Konfirmasi Password</label>
+            <input type="password" id="register-confirm-pass" class="form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top: 20px;">Daftar Sekarang <i class="fas fa-arrow-right"></i></button>
+        </form>
+
+        <div style="display: flex; align-items: center; margin: 20px 0;">
+          <div style="flex: 1; height: 1px; background-color: var(--color-border);"></div>
+          <span style="font-size: 0.75rem; color: var(--color-text-muted); padding: 0 10px; white-space: nowrap;">ATAU DAFTAR DENGAN</span>
+          <div style="flex: 1; height: 1px; background-color: var(--color-border);"></div>
+        </div>
+
+        <button class="social-login-btn">
+          <i class="fab fa-google" style="color: #ea4335;"></i> Daftar dengan Google
+        </button>
+
+        <p style="text-align: center; margin-top: 16px; font-size: 0.8rem; color: var(--color-text-variant);">Sudah punya akun? <a href="#" id="go-to-login" style="color: var(--color-primary); font-weight: 700; text-decoration: none;">Masuk di sini</a></p>
+      </div>
+    </div>
+
+    <!-- MODAL: Digital Receipt / Invoice Modal (Centered Overlay) -->
+    <div class="receipt-overlay" id="receipt-modal">
+      <div class="receipt-card">
+        <div class="receipt-icon-wrapper">
+          <i class="fas fa-check"></i>
+        </div>
+        <h3 class="receipt-title font-serif">Pemesanan Sukses!</h3>
+        <p class="receipt-success-msg">Berikut adalah ringkasan struk pesanan digital Anda.</p>
+
+        <div class="receipt-details-list">
+          <div class="receipt-meta-row">
+            <span>No. Invoice:</span>
+            <span id="receipt-number">STITCH-123456</span>
+          </div>
+          <div class="receipt-meta-row">
+            <span>Tanggal:</span>
+            <span id="receipt-date">24/06/2026 14:00</span>
+          </div>
+          <div class="receipt-meta-row">
+            <span>Nama Pelanggan:</span>
+            <span id="receipt-customer">Sukma</span>
+          </div>
+          <div class="receipt-meta-row">
+            <span>No. WhatsApp:</span>
+            <span id="receipt-phone">08123456789</span>
+          </div>
+          <div class="receipt-meta-row">
+            <span>Jenis Penyajian:</span>
+            <span id="receipt-service">Dine-in</span>
+          </div>
+          <div class="receipt-meta-row">
+            <span>Metode Pembayaran:</span>
+            <span id="receipt-payment">E-Wallet</span>
+          </div>
+
+          <div class="receipt-divider"></div>
+          <h4 class="receipt-items-title">Detail Item</h4>
+          <div id="receipt-items-list">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="receipt-divider"></div>
+          <div class="receipt-meta-row">
+            <span>Subtotal:</span>
+            <span id="receipt-subtotal" style="color: var(--color-text-dark);">Rp 0</span>
+          </div>
+          <div class="receipt-meta-row">
+            <span>Pajak & Layanan (10%):</span>
+            <span id="receipt-tax" style="color: var(--color-text-dark);">Rp 0</span>
+          </div>
+          <div class="receipt-meta-row" style="font-size: 0.95rem; font-weight: 700; color: var(--color-primary); margin-top: 8px;">
+            <span>Total Pembayaran:</span>
+            <span id="receipt-total">Rp 0</span>
+          </div>
+        </div>
+
+        <div class="receipt-buttons">
+          <button class="btn-primary" id="receipt-wa-btn" style="background-color: #25d366;">
+            <i class="fab fa-whatsapp"></i> Lanjutkan Pemesanan ke WhatsApp
+          </button>
+          <button class="btn-secondary" id="receipt-close-btn">
+            Tutup & Selesai
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main JavaScript Business Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
